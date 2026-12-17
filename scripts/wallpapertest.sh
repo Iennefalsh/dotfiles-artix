@@ -1,13 +1,12 @@
 #!/bin/bash
 # This is a script for periodically changing wallpapers with feh.
-# It's currently limited to hardcoded items in the script
-# with no way to automatically detect new wallpapers in 
-# the assigned folder.
+# It selects wallpapers from the directory specified in the $wpNow variable
+# and cycles between them every 5 minutes in alphabetical order.
 i=1
-fran_wp=('fran1.png' 'fran2.jpg' 'fran3.jpg')
+wpNow=($(ls $HOME/.config/wallpapers))
 while [[ i -eq 1 ]]; do
-  for this in "${fran_wp[@]}"; do
+  for this in "${wpNow[@]}"; do
     sleep 5m
-    feh --bg-fill "/home/shioneko/.config/wallpaper/$this"
+    feh --bg-fill "$HOME/.config/wallpaper/$this"
   done
 done
